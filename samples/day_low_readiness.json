@@ -1,0 +1,108 @@
+{
+  "date": "2026-06-22",
+  "timezone": "America/New_York",
+  "calendar_events": [
+    {
+      "id": "evt-standup",
+      "title": "Engineering standup",
+      "start": "2026-06-22T09:00:00-04:00",
+      "end": "2026-06-22T09:30:00-04:00",
+      "event_type": "meeting",
+      "movable": false,
+      "cognitive_load": "medium",
+      "required": true
+    },
+    {
+      "id": "evt-product-review",
+      "title": "Product review",
+      "start": "2026-06-22T10:00:00-04:00",
+      "end": "2026-06-22T11:00:00-04:00",
+      "event_type": "meeting",
+      "movable": true,
+      "cognitive_load": "high",
+      "required": true
+    },
+    {
+      "id": "evt-recruiter-sync",
+      "title": "Recruiter sync",
+      "start": "2026-06-22T13:00:00-04:00",
+      "end": "2026-06-22T13:30:00-04:00",
+      "event_type": "meeting",
+      "movable": true,
+      "cognitive_load": "medium",
+      "required": false
+    },
+    {
+      "id": "evt-founder-checkin",
+      "title": "Founder check-in",
+      "start": "2026-06-22T14:00:00-04:00",
+      "end": "2026-06-22T15:00:00-04:00",
+      "event_type": "meeting",
+      "movable": false,
+      "cognitive_load": "high",
+      "required": true
+    },
+    {
+      "id": "evt-email-block",
+      "title": "Email and admin block",
+      "start": "2026-06-22T16:30:00-04:00",
+      "end": "2026-06-22T17:00:00-04:00",
+      "event_type": "admin",
+      "movable": true,
+      "cognitive_load": "low",
+      "required": false
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task-architecture-brief",
+      "title": "Draft EnergyFit architecture brief",
+      "task_type": "deep_work",
+      "duration_minutes": 120,
+      "cognitive_load": "high",
+      "deadline": "2026-06-22T18:00:00-04:00",
+      "priority": 5,
+      "movable": true
+    },
+    {
+      "id": "task-demo-notes",
+      "title": "Prepare demo notes",
+      "task_type": "meeting_prep",
+      "duration_minutes": 45,
+      "cognitive_load": "medium",
+      "deadline": "2026-06-22T14:00:00-04:00",
+      "priority": 4,
+      "movable": true
+    },
+    {
+      "id": "task-expense-cleanup",
+      "title": "Clean up expense receipts",
+      "task_type": "admin",
+      "duration_minutes": 30,
+      "cognitive_load": "low",
+      "deadline": null,
+      "priority": 2,
+      "movable": true
+    }
+  ],
+  "wearable": {
+    "date": "2026-06-22",
+    "readiness_score": 42,
+    "sleep_score": 49,
+    "sleep_duration_hours": 5.8,
+    "hrv_status": "below_baseline",
+    "resting_hr_status": "above_baseline",
+    "strain_level": "medium"
+  },
+  "preferences": [
+    {
+      "id": "pref-deep-work-after-10",
+      "preference_type": "task_timing",
+      "subject": "deep_work",
+      "value": "Deep work works best after 10am.",
+      "source": "explicit_user",
+      "confidence": 0.9,
+      "last_updated": "2026-06-20T15:00:00-04:00"
+    }
+  ]
+}

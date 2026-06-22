@@ -1,0 +1,84 @@
+
+{
+  "project": "DayFit Engine",
+  "status_values": ["not_started", "in_progress", "blocked", "passing"],
+  "features": [
+    {
+      "id": "F00",
+      "priority": 0,
+      "area": "harness",
+      "title": "Initialize repo harness",
+      "user_visible_behavior": "A new Codex session can understand the repo, run setup, inspect feature state, and continue without conversation context.",
+      "status": "passing",
+      "verification": ["./init.sh", "test -f AGENTS.md", "test -f feature_list.json", "test -f codex-progress.md"],
+      "evidence": "2026-06-22: Ran ./init.sh successfully after creating local .venv; dependencies installed from requirements.txt; pytest collected 1 harness test and passed. Ran test -f AGENTS.md && test -f feature_list.json && test -f codex-progress.md && test -f init.sh; exit 0.",
+      "notes": "First feature. Do not build product code until this passes."
+    },
+    {
+      "id": "F01",
+      "priority": 1,
+      "area": "data-models",
+      "title": "Define calendar, wearable, task, preference, and plan models",
+      "user_visible_behavior": "Sample day inputs validate into typed models with clear errors for bad data.",
+      "status": "passing",
+      "verification": ["python -m pytest tests/test_models.py"],
+      "evidence": "2026-06-22: Ran ./init.sh; dependencies already satisfied; pytest collected 7 items and all passed. Ran PATH=.venv/bin:$PATH python -m pytest tests/test_models.py; collected 6 model tests and all passed.",
+      "notes": "Use Pydantic or dataclasses. Prefer Pydantic if FastAPI is used."
+    },
+    {
+      "id": "F02",
+      "priority": 2,
+      "area": "scoring",
+      "title": "Compute EnergyFit score for time blocks",
+      "user_visible_behavior": "Each open calendar block receives a score explaining fitness for deep work, admin, meetings, or recovery.",
+      "status": "passing",
+      "verification": ["python -m pytest tests/test_scoring.py"],
+      "evidence": "2026-06-22: Ran ./init.sh; pytest collected 15 items and all passed. Ran PATH=.venv/bin:$PATH python -m pytest tests/test_scoring.py; collected 8 scoring tests and all passed.",
+      "notes": "Scoring should include readiness, sleep debt, circadian window, meeting fatigue, and task cognitive load."
+    },
+    {
+      "id": "F03",
+      "priority": 3,
+      "area": "planner",
+      "title": "Generate auditable day recommendations",
+      "user_visible_behavior": "Given one sample day, the engine recommends DO_NOW, MOVE, SPLIT, DEFER, or RECOVER with a decision trace.",
+      "status": "passing",
+      "verification": ["python -m pytest tests/test_planner.py", "python -m app.cli plan --input samples/day_low_readiness.json"],
+      "evidence": "2026-06-22: Ran ./init.sh; pytest collected 23 items and all passed. Ran PATH=.venv/bin:$PATH python -m pytest tests/test_planner.py; collected 8 planner tests and all passed. Ran PATH=.venv/bin:$PATH python -m app.cli plan --input samples/day_low_readiness.json; command exited 0 and printed 4 readable recommendations.",
+      "notes": "Decision trace is the core differentiator."
+    },
+    {
+      "id": "F04",
+      "priority": 4,
+      "area": "memory",
+      "title": "Learn from user overrides",
+      "user_visible_behavior": "When the user rejects a recommendation, the system stores a structured preference and changes future recommendations.",
+      "status": "passing",
+      "verification": ["python -m pytest tests/test_memory.py"],
+      "evidence": "2026-06-22: Ran ./init.sh; pytest collected 31 items and all passed. Ran PATH=.venv/bin:$PATH python -m pytest tests/test_memory.py; collected 8 memory tests and all passed.",
+      "notes": "Memory should store source, confidence, and last_updated."
+    },
+    {
+      "id": "F05",
+      "priority": 5,
+      "area": "api",
+      "title": "Expose planning API",
+      "user_visible_behavior": "POST /plan returns recommendations, scores, and decision traces for a sample day.",
+      "status": "passing",
+      "verification": ["python -m pytest tests/test_api.py"],
+      "evidence": "2026-06-22: Ran ./init.sh; httpx2 installed for FastAPI TestClient; pytest collected 39 items and all passed. Ran PATH=.venv/bin:$PATH python -m pytest tests/test_api.py; collected 8 API tests and all passed. Attempted PATH=.venv/bin:$PATH python -m uvicorn app.api:app --host 127.0.0.1 --port 8000; sandbox blocked bind with operation not permitted, so TestClient verification is the API smoke check.",
+      "notes": "FastAPI is preferred."
+    },
+    {
+      "id": "F06",
+      "priority": 6,
+      "area": "docs",
+      "title": "Write research-backed README and demo script",
+      "user_visible_behavior": "A founder can skim the README and understand the research-to-product story in under two minutes.",
+      "status": "passing",
+      "verification": ["test -f README.md", "test -f docs/research_notes.md", "test -f docs/demo_script.md"],
+      "evidence": "2026-06-22: Added README.md, docs/research_notes.md, and docs/demo_script.md. Ran ./init.sh; pytest collected 39 items and all passed. Ran PATH=.venv/bin:$PATH python -m pytest; collected 39 items and all passed. Ran PATH=.venv/bin:$PATH python -m app.cli plan --input samples/day_low_readiness.json; command exited 0 and printed the sample DayFit plan with 4 recommendations.",
+      "notes": "Frame as decision support, not medical or productivity prediction."
+    }
+  ]
+}
